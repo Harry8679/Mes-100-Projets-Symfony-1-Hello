@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bonjour {{ prenom }}{% endblock %}
+
+{% block body %}
+
+<div class="text-center py-12">
+
+    <div class="w-20 h-20 rounded-full bg-purple-100 text-purple-700
+                text-3xl font-bold flex items-center justify-center mx-auto mb-6">
+        {{ prenom|slice(0,1)|upper }}
+    </div>
+
+    <h1 class="text-4xl font-bold text-gray-800 mb-3">
+        Bonjour, {{ prenom }} !
+    </h1>
+
+    <p class="text-gray-400 mb-8">
+        Paramètre capturé depuis l'URL :
+        <code class="bg-gray-100 px-2 py-0.5 rounded text-purple-700">
+            /hello/{{ prenom }}
+        </code>
+    </p>
+
+    <a href="{{ path('home') }}" class="text-sm text-purple-600 hover:underline">
+        ← Retour à l'accueil
+    </a>
+
+</div>
+
+{% endblock %}
