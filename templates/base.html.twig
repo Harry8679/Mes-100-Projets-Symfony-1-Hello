@@ -1,23 +1,32 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Symfony 7{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
 
-        {% block javascripts %}
-        {% endblock %}
+    <nav class="bg-purple-700 text-white px-6 py-4 flex items-center gap-6">
+        <span class="font-bold">Symfony 7</span>
+        <a href="{{ path('home') }}"
+           class="text-sm hover:text-purple-200 transition">
+            Accueil
+        </a>
+        <a href="{{ path('hello_prenom', {prenom: 'harry'}) }}"
+           class="text-sm hover:text-purple-200 transition">
+            /hello/harry
+        </a>
+    </nav>
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
+    <main class="flex-1 max-w-2xl mx-auto w-full px-4 py-12">
         {% block body %}{% endblock %}
-    </body>
+    </main>
+
+    <footer class="text-center text-xs text-gray-400 py-4 border-t border-gray-200">
+        Projet #1 · Symfony {{ constant('Symfony\\Component\\HttpKernel\\Kernel::VERSION') }} · PHP {{ constant('PHP_VERSION') }}
+    </footer>
+
+</body>
 </html>
